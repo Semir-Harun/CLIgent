@@ -1,0 +1,9 @@
+{
+  "watch": ["server"],
+  "ext": "js",
+  "ignore": [
+    "server/data/*"
+  ],
+  "exec": "node server/index.js",
+  "signal": "SIGTERM"
+}

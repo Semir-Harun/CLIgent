@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Chat from './components/Chat'
 
 function TabButton({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
@@ -40,9 +41,7 @@ export function App() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-6">
-        {tab === 'Chat' && (
-          <Placeholder title="Chat" description="Chat UI with memory and slash commands will appear here." />
-        )}
+        {tab === 'Chat' && <Chat />}
         {tab === 'Terminal' && (
           <Placeholder title="Terminal" description="A web terminal connected to your local shell will appear here." />
         )}
