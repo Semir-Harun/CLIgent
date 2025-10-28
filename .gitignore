@@ -1,0 +1,24 @@
+# Node / Vite
+node_modules/
+dist/
+*.local
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Cache
+.cache/
+.eslintcache
+coverage/
