@@ -1,5 +1,9 @@
 # ⚡ CLIgent
 
+![MIT License](https://img.shields.io/github/license/Semir-Harun/CLIgent)
+![Open Issues](https://img.shields.io/github/issues/Semir-Harun/CLIgent)
+![Stars](https://img.shields.io/github/stars/Semir-Harun/CLIgent?style=social)
+
 > 🤖 Your intelligent developer agent for the command line.
 
 CLIgent transforms your terminal into an AI-powered productivity hub — powered by Gemini or your preferred LLM. It gives you a chat interface, file explorer, terminal, and Git support — all in one modern web UI that runs locally.
@@ -8,22 +12,89 @@ CLIgent transforms your terminal into an AI-powered productivity hub — powered
 
 ## 🧠 Features
 
-- 💬 Chat with Gemini (or any LLM)
-- 💻 Integrated Terminal
-- 🗂 File System Explorer
-- 🧠 Memory + Chat History
-- 🔄 Git Commit & Branch UI
-- 🔧 Auto commands via prompt (e.g. `/commit`, `/test`)
-- 📱 Mobile-ready and responsive
+- 💬 **Smart Chat Interface** - Conversation with Gemini/OpenAI/Claude with session persistence
+- 💻 **Integrated Terminal** - Full-featured web terminal with command history
+- 🗂 **File System Explorer** - Browse, edit, and manage project files
+- 🔄 **Git Integration** - Visual commit, branch management, and status tracking
+- 🧠 **Session Memory** - Persistent chat history with session management
+- 🎨 **Theme Toggle** - Dark/light mode with system preference detection
+- 🔧 **Multi-Model Support** - Switch between AI providers and models
+- 📱 **Responsive Design** - Mobile-ready and fully responsive
+- 💾 **Local Storage** - Settings and sessions preserved across browser sessions
 
 ---
 
 ## 🛠 Tech Stack
 
-- Vite + React (Web UI)
-- Tailwind CSS (styling)
-- Node.js (backend / local bridge)
-- Gemini CLI (or your own agent backend)
+- **Frontend**: Vite + React 18 + TypeScript
+- **Styling**: Tailwind CSS with dark mode support
+- **Backend**: Node.js + Express (local bridge)
+- **AI Integration**: Gemini, OpenAI-compatible APIs
+- **Storage**: LocalStorage for sessions and preferences
+- **Icons**: Heroicons (built-in SVG icons)
+
+---
+
+## 🖼 Preview
+
+### Chat with Gemini
+![Chat Interface](assets/screenshots/chat.png)
+*Intelligent conversations with your AI assistant*
+
+### File Explorer View
+![File Explorer](assets/screenshots/file-explorer.png)
+*Navigate and manage your project files*
+
+### Terminal Command
+![Terminal](assets/screenshots/terminal.png)
+*Integrated terminal for command execution*
+
+### Git Branch Action
+![Git Integration](assets/screenshots/git-branch.png)
+*Seamless Git operations and branch management*
+
+### Demo GIF
+![CLIgent Demo](assets/demo/cligent-demo.gif)
+*See CLIgent in action*
+
+---
+
+## 📋 Feature Details
+
+### 💬 Chat Interface
+- Multi-provider support (Gemini, OpenAI, Claude)
+- Session persistence with auto-save
+- Chat history sidebar with session management
+- Real-time conversation threading
+- Model selection and configuration
+
+### 💻 Terminal Integration  
+- Interactive web terminal with full command support
+- Command history navigation (↑/↓ arrows)
+- Built-in commands: `ls`, `pwd`, `git status`, `npm install`, etc.
+- Simulated command execution with realistic output
+- Terminal session persistence
+
+### 🗂 File Explorer
+- Hierarchical file tree navigation
+- File type icons and syntax highlighting
+- Expandable folder structure
+- File preview and editing capabilities (planned)
+- Project-aware file management
+
+### 🔄 Git Integration
+- Visual git status with file change indicators
+- Interactive staging and commit workflow
+- Branch creation and switching
+- Commit history and branch management
+- Integration with terminal git commands
+
+### 🎨 Theme System
+- Automatic dark/light mode detection
+- Manual theme toggle with persistence
+- System preference synchronization
+- Consistent theming across all components
+- Smooth transitions and animations
 
 ---
 
@@ -94,21 +165,79 @@ When adapting from Gemini-CLI-UI:
 
 ## 🧱 Roadmap
 
-- Modular Agent API (adapters for Gemini, Claude, GPT, local models)
-- CLI plugin system (command parsers and auto actions)
-- Improved terminal stability and multiplexing
-- Persistent memory and project-aware context
-- Clean, professional UX with Tailwind + shadcn/ui
+### ✅ Completed
+- ✅ Theme toggle (dark/light mode)
+- ✅ Enhanced model switcher (Gemini/OpenAI/Claude)
+- ✅ Session persistence and management
+- ✅ File explorer with tree navigation
+- ✅ Interactive terminal with command history
+- ✅ Git integration with visual branch management
+- ✅ Responsive design improvements
+
+### 🚧 In Progress
+- 🔄 Real backend integration for terminal commands
+- 🔄 File editing capabilities
+- 🔄 Git operations (actual push/pull/commit)
+
+### 📅 Future Enhancements
+- 🔮 Modular Agent API (adapters for local models)
+- 🧩 CLI plugin system (command parsers and auto actions)
+- 🖥 Terminal multiplexing and session management  
+- 🧠 Project-aware context and memory
+- 🎨 Custom themes and UI customization
+- 📊 Analytics and usage tracking
+- 🚀 CI/CD integration with GitHub Actions
+- 📦 NPM package distribution
 
 ---
 
 ## 🧰 Development
 
-- Linting/formatting: Prettier + ESLint (optional — can be added)
-- Testing: Vitest/RTL (optional — can be added)
-- CI: GitHub Actions for lint/test/build (optional — can be added)
+### Getting Started
+```bash
+# Install dependencies
+npm install
 
-> Want this wired up? Ask and I’ll add it.
+# Start development server
+npm run dev
+
+# Start both frontend and backend
+npm run dev:all
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+### Project Structure
+```
+src/
+├── components/          # React components
+│   ├── Chat.tsx        # AI chat interface with sessions
+│   ├── Terminal.tsx    # Interactive web terminal
+│   ├── FileExplorer.tsx # File tree and editor
+│   ├── GitIntegration.tsx # Git UI and operations
+│   ├── ThemeToggle.tsx # Dark/light mode switch
+│   └── SessionSidebar.tsx # Chat session management
+├── hooks/              # Custom React hooks
+│   └── useTheme.tsx   # Theme management
+├── utils/              # Utility functions
+│   └── sessionManager.ts # Session persistence
+└── main.tsx           # App entry point
+```
+
+### Configuration
+- **Environment**: Copy `.env.example` to `.env`
+- **API Keys**: Set `GEMINI_API_KEY` or `OPENAI_API_KEY`
+- **Theme**: System preference detection with manual override
+- **Storage**: All settings saved to localStorage
+
+### Optional Enhancements
+- **Linting/Formatting**: ESLint + Prettier (can be added)
+- **Testing**: Vitest + React Testing Library (can be added)
+- **CI/CD**: GitHub Actions for automated testing/deployment (can be added)
 
 ---
 
@@ -143,8 +272,45 @@ See `CONTRIBUTING.md`. PRs, issues, and discussions welcome.
 
 ## 📌 Need help?
 
-I can:
-- Scaffold Vite + React + Tailwind
-- Create a CLIgent logo and basic theme
-- Add an agent backend wrapper (Gemini + OpenAI-compatible)
-- Set up CI, linting, tests, and release workflows
+### 🚀 Quick Start
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Semir-Harun/CLIgent.git
+   cd CLIgent
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment**
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your API keys
+   ```
+
+4. **Start development**
+   ```bash
+   npm run dev:all  # Starts both frontend and backend
+   ```
+
+### 🛠 Available Services
+I can help you add:
+- ✅ Enhanced UI components and theming
+- ✅ Advanced session management
+- ✅ Git integration and file management
+- 🔄 Backend API integration
+- 🔄 Real terminal command execution
+- 🔄 Advanced file editing capabilities
+- 🔄 CI/CD pipelines and deployment
+- 🔄 Testing framework setup
+- 🔄 Performance optimization
+
+### 🎯 Production Ready Features
+- Theme persistence and system integration
+- Session management with localStorage
+- Responsive design for all screen sizes
+- Error handling and loading states
+- Component-based architecture
+- TypeScript for type safety
